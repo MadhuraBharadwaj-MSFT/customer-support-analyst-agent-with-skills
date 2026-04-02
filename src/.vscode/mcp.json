@@ -3,6 +3,12 @@
 		"microsoft-learn": {
 			"url": "https://learn.microsoft.com/api/mcp",
 			"type": "http"
+		},
+		"time-server": {
+			"type": "local",
+			"command": "python",
+			"args": ["mcp_servers/time_server.py"],
+			"tools": ["get_current_time"]
 		}
 	},
 	"inputs": []

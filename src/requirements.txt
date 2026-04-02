@@ -2,3 +2,6 @@
 
 # Pydantic for tool parameter validation
 pydantic>=2.0.0
+
+# MCP SDK for local MCP servers
+mcp>=1.0.0

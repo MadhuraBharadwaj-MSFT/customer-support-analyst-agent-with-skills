@@ -27,19 +27,29 @@ Development workflow:
 2. Deploy the same project to Azure Functions with `azd up`
 3. Your agent is now a cloud-hosted HTTP API — no rewrites needed
 
-This repo includes a sample **Microsoft expert agent** that helps developers and architects look up Azure pricing, estimate costs, and answer questions using official Microsoft Learn documentation.
+This repo includes a sample **Customer Support Analyst** agent that demonstrates three different types of skills:
+
+- **Tool-backed skill** — Analyze customer feedback sentiment from CSV data using a Python tool
+- **MCP-backed skill** — Check customer timezones and business hours using a local MCP server
+- **Knowledge-only skill** — Look up support procedures, escalation policies, and response templates from pure markdown
 
 ## Project Structure
 
 ```
-src/                       # Your agent — a pure Copilot project, no cloud knowledge
-├── AGENTS.md             # Agent instructions and behavior (+ optional frontmatter)
+src/                                    # Your agent — a pure Copilot project, no cloud knowledge
+├── AGENTS.md                          # Agent instructions and behavior (+ optional frontmatter)
 ├── .github/skills/
-│   └── azure-pricing/    # Skill: fetch real-time Azure retail pricing
+│   ├── customer-feedback-sentiment/   # Skill: analyze feedback sentiment (uses tool)
+│   │   └── SKILL.md
+│   ├── customer-timezone-check/       # Skill: check business hours (uses MCP tool)
+│   │   └── SKILL.md
+│   └── support-procedures/            # Skill: escalation policies & templates (pure knowledge)
 │       └── SKILL.md
-├── .vscode/mcp.json      # MCP servers (Microsoft Learn)
+├── .vscode/mcp.json                   # MCP servers (Microsoft Learn + local time server)
+├── mcp_servers/
+│   └── time_server.py                 # Local MCP server: get current time in any timezone
 └── tools/
-    └── cost_estimator.py # Tool: estimate monthly/annual costs from a unit price
+    └── analyze_feedback.py            # Tool: sentiment analysis from CSV feedback data
 ```
 
 The `src` folder contains **only** your agent definition — no Copilot SDK, no Azure Functions code, no cloud infrastructure concerns. It's just a standard markdown-based agent project. The agent format is the programming model.
@@ -115,7 +125,7 @@ functions:
   - name: timerAgent
     trigger: timer
     schedule: "0 */2 * * * *"
-    prompt: "What's the price of a Standard_D4s_v5 VM in East US?"
+    prompt: "Summarize the top 3 support procedure escalation rules."
     logger: true
 ---
 ```
@@ -141,23 +151,21 @@ Timer functions are registered at startup from frontmatter and run in the same r
 
 You can add custom tools by dropping plain Python files into `src/tools/`.
 
-Example:
+Example (from `src/tools/analyze_feedback.py`):
 
 ```python
 from pydantic import BaseModel, Field
 
 
-class CostEstimatorParams(BaseModel):
-    unit_price: float = Field(description="Retail price per unit")
-    unit_of_measure: str = Field(description="Unit of measure, e.g. '1 Hour'")
-    quantity: float = Field(description="Monthly quantity")
+class AnalyzeFeedbackParams(BaseModel):
+    csv_content: str = Field(description="The full CSV content as a string")
+    feedback_column: str = Field(description="The name of the column containing feedback text")
 
 
-async def cost_estimator(params: CostEstimatorParams) -> str:
-    """Estimate monthly and annual costs from unit price and usage."""
-    monthly_cost = params.unit_price * params.quantity
-    annual_cost = monthly_cost * 12
-    return f"Monthly: ${monthly_cost:.4f} | Annual: ${annual_cost:.4f}"
+async def analyze_feedback(params: AnalyzeFeedbackParams) -> str:
+    """Analyze customer feedback sentiment from CSV data."""
+    # ... keyword-based sentiment classification, theme extraction,
+    # and structured JSON results with distribution and recommendations
 ```
 
 How tool discovery works:
@@ -269,7 +277,7 @@ Once deployed, your agent is available as an HTTP API with two chat endpoints:
 ```bash
 curl -X POST "https://<your-app>.azurewebsites.net/agent/chat?code=<function-key>" \
   -H "Content-Type: application/json" \
-  -d '{"prompt": "What is the price of a Standard_D4s_v5 VM in East US?"}'
+  -d '{"prompt": "What is the escalation path for a P1 outage?"}'
 ```
 
 ### Response
@@ -294,7 +302,7 @@ To resume an existing session, pass the session ID in the `x-ms-session-id` requ
 curl -X POST "https://<your-app>.azurewebsites.net/agent/chat?code=<function-key>" \
   -H "Content-Type: application/json" \
   -H "x-ms-session-id: abc123-def456-..." \
-  -d '{"prompt": "If I run that VM 24/7 for a month, what would it cost?"}'
+  -d '{"prompt": "Is it a good time to call Iris Chen? She is in Singapore."}'
 ```
 
 If you omit `x-ms-session-id`, a new session is created automatically and its ID is returned in the response. See `test/test.cloud.http` for more examples.
@@ -307,7 +315,7 @@ Use `POST /agent/chatstream` to receive responses incrementally as SSE events.
 curl -N -X POST "https://<your-app>.azurewebsites.net/agent/chatstream?code=<function-key>" \
   -H "Content-Type: application/json" \
   -H "Accept: text/event-stream" \
-  -d '{"prompt": "Give me a quick summary of Azure Functions pricing in 3 bullets."}'
+  -d '{"prompt": "Analyze this CSV feedback data: id,feedback\n1,Great product\n2,Terrible service\n3,Its okay"}'
 ```
 
 To resume an existing session, pass `x-ms-session-id` the same way as `/agent/chat`.
@@ -360,7 +368,7 @@ Use these values to populate `@baseUrl` and `@defaultKey` in `test/test.cloud.ht
 
 - **Python tools in `src/tools/` do not work locally** since they're not natively supported by Copilot. They are fully functional after deploying with `azd up`.
 - **Use `azd up`, not `azd provision` + `azd deploy` separately.** The pre-package hook scripts don't run in the correct sequence when provision and deploy are executed independently.
-- **Windows is not supported.** The packaging hooks are shell scripts (`.sh`) and require macOS, Linux, or WSL.
+- **Windows support** requires PowerShell hooks (included in this repo as `infra/hooks/prepackage.ps1`). The `azure.yaml` is configured to use `pwsh` for cross-platform compatibility.
 
 ## Try It
 

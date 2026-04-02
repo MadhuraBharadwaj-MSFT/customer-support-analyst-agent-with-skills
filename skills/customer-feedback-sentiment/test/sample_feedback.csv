@@ -1,0 +1,21 @@
+id,customer,feedback,date,product
+1,Alice Johnson,"The new dashboard is fantastic! Much easier to navigate than the old one.",2026-03-01,Portal
+2,Bob Smith,"Support took 3 days to respond to my critical outage ticket. Unacceptable.",2026-03-02,Support
+3,Carol White,"Pricing is fair. Nothing special but gets the job done.",2026-03-03,Billing
+4,Dave Brown,"Love the new API docs - clear examples and great search functionality.",2026-03-05,Documentation
+5,Eve Martinez,"The deployment failed silently with no error message. Wasted half a day debugging.",2026-03-06,CLI
+6,Frank Lee,"Customer support went above and beyond to help migrate our workloads. Truly excellent.",2026-03-07,Support
+7,Grace Kim,"The mobile experience is basically unusable. Buttons overlap and text is cut off.",2026-03-08,Portal
+8,Hank Wilson,"Solid product overall. Integrates well with our existing tools.",2026-03-10,SDK
+9,Iris Chen,"Billing discrepancies every month. We've reported this three times now.",2026-03-11,Billing
+10,Jack Davis,"The new monitoring features are a game changer for our DevOps team.",2026-03-12,Monitoring
+11,Karen Lopez,"Documentation is outdated for the v3 API. Caused confusion during onboarding.",2026-03-13,Documentation
+12,Leo Turner,"Smooth onboarding experience. Had our first app deployed in under an hour.",2026-03-14,CLI
+13,Mia Roberts,"Regular outages in the West Europe region are hurting our SLA commitments.",2026-03-15,Infrastructure
+14,Nathan Hall,"The free tier is generous enough to properly evaluate the platform.",2026-03-16,Billing
+15,Olivia Scott,"SSO integration was painless. Team was productive from day one.",2026-03-17,Authentication
+16,Paul Adams,"The CLI crashes randomly on Windows. Had to switch to WSL.",2026-03-18,CLI
+17,Quinn Baker,"Average experience. Works but nothing stands out compared to competitors.",2026-03-19,Portal
+18,Rachel Green,"The new cost analysis tool saved us thousands by identifying unused resources.",2026-03-20,Billing
+19,Sam Wright,"Auto-scaling doesn't work as documented. Our app went down during peak traffic.",2026-03-21,Infrastructure
+20,Tina Young,"Excellent webinar on best practices. More of these please!",2026-03-22,Community

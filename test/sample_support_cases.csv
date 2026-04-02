@@ -1,0 +1,21 @@
+id,customer_name,feedback,timezone,case_priority,product,date
+1,Alice Johnson,"The new dashboard is fantastic! Much easier to navigate than the old one.",America/New_York,P4,Portal,2026-03-01
+2,Bob Smith,"Support took 3 days to respond to my critical outage ticket. Unacceptable.",Europe/London,P1,Support,2026-03-02
+3,Carol White,"Pricing is fair. Nothing special but gets the job done.",America/Chicago,P4,Billing,2026-03-03
+4,Dave Brown,"Love the new API docs - clear examples and great search functionality.",Asia/Tokyo,P4,Documentation,2026-03-05
+5,Eve Martinez,"The deployment failed silently with no error message. Wasted half a day debugging.",America/Los_Angeles,P2,CLI,2026-03-06
+6,Frank Lee,"Customer support went above and beyond to help migrate our workloads. Truly excellent.",Europe/Berlin,P3,Support,2026-03-07
+7,Grace Kim,"The mobile experience is basically unusable. Buttons overlap and text is cut off.",Asia/Singapore,P2,Portal,2026-03-08
+8,Hank Wilson,"Solid product overall. Integrates well with our existing tools.",America/New_York,P4,SDK,2026-03-10
+9,Iris Chen,"Billing discrepancies every month. We've reported this three times now.",Asia/Singapore,P1,Billing,2026-03-11
+10,Jack Davis,"The new monitoring features are a game changer for our DevOps team.",America/Chicago,P4,Monitoring,2026-03-12
+11,Karen Lopez,"Documentation is outdated for the v3 API. Caused confusion during onboarding.",America/Los_Angeles,P3,Documentation,2026-03-13
+12,Leo Turner,"Smooth onboarding experience. Had our first app deployed in under an hour.",Europe/London,P4,CLI,2026-03-14
+13,Mia Roberts,"Regular outages in the West Europe region are hurting our SLA commitments.",Europe/Berlin,P1,Infrastructure,2026-03-15
+14,Nathan Hall,"The free tier is generous enough to properly evaluate the platform.",America/New_York,P4,Billing,2026-03-16
+15,Olivia Scott,"SSO integration was painless. Team was productive from day one.",Australia/Sydney,P4,Authentication,2026-03-17
+16,Paul Adams,"The CLI crashes randomly on Windows. Had to switch to WSL.",America/Chicago,P2,CLI,2026-03-18
+17,Quinn Baker,"Average experience. Works but nothing stands out compared to competitors.",Asia/Kolkata,P4,Portal,2026-03-19
+18,Rachel Green,"The new cost analysis tool saved us thousands by identifying unused resources.",America/New_York,P4,Billing,2026-03-20
+19,Sam Wright,"Auto-scaling doesn't work as documented. Our app went down during peak traffic.",Asia/Tokyo,P1,Infrastructure,2026-03-21
+20,Tina Young,"Excellent webinar on best practices. More of these please!",Australia/Sydney,P4,Community,2026-03-22
